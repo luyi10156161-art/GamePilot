@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GamePilot 游智领航 · 多智能体游戏决策与攻略助手</title>
+  <style>
+    :root {
+      --bg: #0b0f19; --panel: #111827; --card: #1f2937; --border: #2d3748;
+      --accent: #38bdf8; --accent2: #a855f7; --green: #22c55e; --text: #f3f4f6; --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+    header { height: 56px; padding: 0 24px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 18px; font-weight: 700; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(56,189,248,.15); color: var(--accent); border: 1px solid rgba(56,189,248,.3); }
+    .main { flex: 1; display: grid; grid-template-columns: 320px 1fr; overflow: hidden; }
+    .sidebar { background: var(--panel); border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .side-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .side-title { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+    .trace-item { font-size: 12px; padding: 8px; border-left: 3px solid var(--accent2); background: rgba(255,255,255,.03); border-radius: 4px; margin-bottom: 8px; }
+    .trace-step { font-weight: 600; color: #e9d5ff; }
+    .trace-meta { color: var(--muted); margin-top: 2px; }
+    .profile-kv { font-size: 12px; display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #374151; }
+    .chat-area { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    .messages { flex: 1; padding: 20px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .msg { max-width: 82%; padding: 14px 16px; border-radius: 12px; line-height: 1.65; font-size: 14px; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #7c3aed); }
+    .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
+    .cards-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 10px; }
+    .p-card { background: #111827; border: 1px solid #374151; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .p-title { font-weight: 600; font-size: 14px; color: #fff; }
+    .p-sub { font-size: 12px; color: var(--muted); }
+    .p-price { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+    .p-sale { font-size: 18px; font-weight: 700; color: #facc15; }
+    .p-orig { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .btn-buy { margin-top: 6px; padding: 7px; border: none; border-radius: 6px; background: var(--green); color: #052e16; font-weight: 700; cursor: pointer; }
+    .btn-buy:hover { opacity: .9; }
+    .quick-bar { padding: 8px 24px; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border); background: #0f1624; }
+    .q-chip { font-size: 12px; padding: 5px 10px; border-radius: 16px; background: var(--card); color: #cbd5e1; border: 1px solid var(--border); cursor: pointer; }
+    .q-chip:hover { border-color: var(--accent); color: #fff; }
+    .input-bar { padding: 14px 24px; background: var(--panel); border-top: 1px solid var(--border); display: flex; gap: 10px; }
+    .input-bar input { flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: #fff; font-size: 14px; outline: none; }
+    .input-bar button { padding: 0 22px; border-radius: 8px; border: none; background: var(--accent); color: #082f49; font-weight: 700; cursor: pointer; }
+    .login-mask { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; z-index: 99; }
+    .login-box { width: 340px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .login-box input { padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: #fff; }
+    .login-box button { padding: 10px; border-radius: 8px; border: none; background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="loginMask" class="login-mask">
+    <div class="login-box">
+      <div class="brand" style="font-size:22px;">🎮 GamePilot 游智领航</div>
+      <div style="font-size:12px;color:#9ca3af;">A2A 多智能体 + 双 MCP + ES 混合检索 RAG</div>
+      <input id="uName" value="gamer" placeholder="用户名" />
+      <input id="uPass" type="password" value="123456" placeholder="密码" />
+      <button onclick="doLogin()">登录进入控制台</button>
+      <div id="loginErr" style="color:#f87171;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">🎮 GamePilot 游智领航 · Multi-Agent Copilot</div>
+    <div class="badge" id="userBadge">未登录</div>
+  </header>
+
+  <div class="main">
+    <aside class="sidebar">
+      <div class="side-box">
+        <div class="side-title">🧠 玩家长期画像（MySQL Memory）</div>
+        <div id="profileBox" style="font-size:12px;color:#9ca3af;">暂无画像，聊天中提到显卡/偏好会自动记住</div>
+      </div>
+      <div class="side-box" style="flex:1;">
+        <div class="side-title">⚡ A2A 实时协作轨迹</div>
+        <div id="traceBox" style="font-size:12px;color:#9ca3af;">发送问题后展示意图识别、路由与各 A2A 代理耗时...</div>
+      </div>
+    </aside>
+
+    <section class="chat-area">
+      <div class="messages" id="msgBox">
+        <div class="msg bot">你好！我是 <b>GamePilot 游智领航</b>。我可以帮你查 Steam 价格/史低、测显卡配置、通过 ES 混合检索 RAG 查《黑神话：悟空》《影之刃》《云顶之弈》攻略，并推荐高性价比 CDKey、加速器与手柄！</div>
+      </div>
+      <div class="quick-bar">
+        <span class="q-chip" onclick="useQuick(this)">4060笔记本16G带得动黑神话吗？如果能玩，我手残党给套虎先锋逃课攻略和便宜CDKey</span>
+        <span class="q-chip" onclick="useQuick(this)">影之刃新手玩绝影怎么配技能链和心法？顺便推个好用的动作手柄</span>
+        <span class="q-chip" onclick="useQuick(this)">云顶之弈新手怎么稳定上分？想玩PBE美测服有什么加速器推荐？</span>
+      </div>
+      <div class="input-bar">
+        <input id="chatInput" placeholder="输入游戏问题，例如：RTX 4060 玩黑神话流畅吗？..." onkeydown="if(event.key==='Enter')sendMsg()" />
+        <button onclick="sendMsg()">发送</button>
+      </div>
+    </section>
+  </div>
+
+<script>
+  let TOKEN = "";
+  async function doLogin() {
+    const res = await fetch("/api/login", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({username: uName.value, password: uPass.value})
+    });
+    if (!res.ok) { loginErr.innerText = "登录失败，请检查账号密码"; return; }
+    const data = await res.json();
+    TOKEN = data.token;
+    userBadge.innerText = "已登录: " + data.username;
+    loginMask.style.display = "none";
+    loadProfile();
+  }
+
+  async function loadProfile() {
+    const res = await fetch("/api/profile", { headers: { Authorization: "Bearer " + TOKEN } });
+    if (res.ok) renderProfile((await res.json()).profile);
+  }
+
+  function renderProfile(p) {
+    const keys = Object.keys(p || {});
+    if (!keys.length) return;
+    profileBox.innerHTML = keys.map(k => `<div class="profile-kv"><span>${k}</span><b>${p[k]}</b></div>`).join("");
+  }
+
+  function useQuick(el) { chatInput.value = el.innerText; sendMsg(); }
+
+  async function buyProduct(id, title) {
+    const res = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + TOKEN },
+      body: JSON.stringify({ product_id: id })
+    });
+    const data = await res.json();
+    if (res.ok) alert(`✅ 模拟下单成功！\n订单号：${data.order.order_no}\n商品：${title}\n实付：¥${data.order.amount}`);
+    else alert("下单失败：" + data.detail);
+  }
+
+  async function sendMsg() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    chatInput.value = "";
+    msgBox.innerHTML += `<div class="msg user">${text}</div>`;
+    const botDiv = document.createElement("div");
+    botDiv.className = "msg bot";
+    botDiv.innerText = "思考与多代理协作中...";
+    msgBox.appendChild(botDiv);
+    msgBox.scrollTop = msgBox.scrollHeight;
+    traceBox.innerHTML = "";
+
+    const resp = await fetch("/api/chat/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + TOKEN },
+      body: JSON.stringify({ message: text })
+    });
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let started = false, buf = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split("\n\n");
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith("data: ")) continue;
+        const ev = JSON.parse(line.slice(6));
+        if (ev.type === "trace") {
+          traceBox.innerHTML += `<div class="trace-item"><div class="trace-step">${ev.step} (${ev.elapsed}s)</div><div class="trace-meta">${ev.detail}</div></div>`;
+        } else if (ev.type === "profile") {
+          renderProfile(ev.data);
+        } else if (ev.type === "token") {
+          if (!started) { botDiv.innerText = ""; started = true; }
+          botDiv.innerText += ev.content;
+          msgBox.scrollTop = msgBox.scrollHeight;
+        } else if (ev.type === "cards" && ev.products?.length) {
+          const wrap = document.createElement("div");
+          wrap.className = "cards-wrap";
+          wrap.innerHTML = ev.products.map(p => `
+            <div class="p-card">
+              <div class="p-title">${p.title}</div>
+              <div class="p-sub">${p.subtitle || ""}</div>
+              <div class="p-sub">⭐ ${p.rating || 4.9} · ${p.highlights || ""}</div>
+              <div class="p-price"><span class="p-sale">¥${p.sale_price}</span><span class="p-orig">¥${p.original_price}</span></div>
+              <button class="btn-buy" onclick="buyProduct(${p.id}, '${p.title.replace(/'/g, "")}')">立即抢购（模拟下单）</button>
+            </div>`).join("");
+          botDiv.appendChild(wrap);
+          msgBox.scrollTop = msgBox.scrollHeight;
+        }
+      }
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f0f23" />
+    <script>
+      // Restore the saved palette before the first paint.
+      try {
+        const theme = localStorage.getItem('gp_theme')
+        if (theme) document.documentElement.dataset.theme = theme
+      } catch { /* Storage can be unavailable in private browsing. */ }
+    </script>
+    <meta
+      name="description"
+      content="极光游戏盒子旗下 GamePilot 游智领航：提供 Steam 实时查价、硬件流畅度评估、ES 混合检索实战攻略、多模态游戏截图诊断与正版自营商城服务。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GamePilot 游智领航 — 游戏决策、实战攻略与自营商城平台</title>
+    <script type="module" crossorigin src="/assets/index-soiqhN5w.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Wvd0akcz.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

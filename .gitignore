@@ -1,0 +1,27 @@
+# === 敏感环境配置（忽略所有本地 .env，仅保留公开模板 .env.example）===
+.env
+.env.*
+!.env.example
+
+# === Python 缓存与虚拟环境 ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# === 前端依赖与日志 ===
+frontend/node_modules/
+*.log
+
+# === IDE 与系统临时文件 ===
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# === 集成测试本地输出与临时证据 ===
+tests/integration/results_*.json
+tests/integration/routing_*.json

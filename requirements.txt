@@ -1,0 +1,28 @@
+# --- 大模型与 Agent 框架 ---
+langchain>=1.0.0
+langchain-openai>=1.0.0
+langchain-core>=1.0.0
+langchain-mcp-adapters>=0.2.0
+openai>=1.60.0
+
+# --- MCP 与 A2A 协议 ---
+fastmcp>=2.0.0
+python-a2a>=0.5.0
+
+# --- Web 服务与认证 ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.10.0
+PyJWT>=2.10.0
+python-multipart>=0.0.12
+
+# --- 数据库与搜索引擎 ---
+pymysql>=1.1.1
+cryptography>=44.0.0
+elasticsearch>=8.12.0,<9.0.0
+
+# --- 工具与网络请求 ---
+httpx>=0.28.0
+requests>=2.32.0
+PyYAML>=6.0.2
+python-dotenv>=1.0.1

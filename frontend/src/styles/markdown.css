@@ -1,0 +1,145 @@
+/* Editorial Markdown Typography for Game Guides, TFT Comps & Hardware Tables */
+.gp-prose {
+  font-size: 14.5px;
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.gp-prose > :first-child {
+  margin-top: 0;
+}
+.gp-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.gp-prose h1,
+.gp-prose h2,
+.gp-prose h3,
+.gp-prose h4 {
+  color: var(--color-primary);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+.gp-prose h1 { font-size: 17px; margin: 22px 0 8px; }
+.gp-prose h2 { font-size: 15.5px; margin: 20px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--color-subtle); }
+.gp-prose h3 { font-size: 14.5px; margin: 18px 0 6px; }
+.gp-prose h4 { font-size: 14px; margin: 14px 0 4px; }
+
+.gp-prose p {
+  margin: 0 0 10px;
+  color: var(--color-secondary);
+}
+
+.gp-prose strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.gp-prose ul,
+.gp-prose ol {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+  color: var(--color-secondary);
+}
+
+.gp-prose ul { list-style-type: disc; }
+.gp-prose ol { list-style-type: decimal; }
+
+.gp-prose li {
+  margin-bottom: 6px;
+}
+.gp-prose li::marker {
+  color: var(--color-muted);
+}
+
+.gp-prose a {
+  color: var(--color-link);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-link) 40%, transparent);
+  transition: border-color 140ms ease, color 140ms ease;
+}
+.gp-prose a:hover {
+  color: var(--color-discount-fg);
+  border-bottom-color: var(--color-discount-fg);
+}
+
+.gp-prose blockquote {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background-color: var(--color-inset);
+  border-left: 2px solid var(--color-gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--color-secondary);
+  font-size: 13.5px;
+}
+.gp-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.gp-prose code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 2px 5px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-inset);
+  border: 1px solid var(--color-subtle);
+  color: var(--color-primary);
+}
+
+.gp-prose pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-inset);
+  border: 1px solid var(--color-edge);
+  overflow-x: auto;
+}
+.gp-prose pre code {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.gp-prose .gp-table-wrap {
+  margin: 10px 0 12px;
+  overflow-x: auto;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-sm);
+}
+
+.gp-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-prose th {
+  background-color: var(--color-elevated);
+  color: var(--color-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-edge);
+  white-space: nowrap;
+}
+
+.gp-prose td {
+  background-color: var(--color-inset);
+  color: var(--color-secondary);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-subtle);
+}
+.gp-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.gp-prose hr {
+  border: none;
+  border-top: 1px solid var(--color-subtle);
+  margin: 14px 0;
+}

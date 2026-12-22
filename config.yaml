@@ -1,0 +1,50 @@
+llm:
+  # 主模型
+  main_model: "qwen3.7-plus"
+  # 快速模型（意图识别）
+  fast_model: "qwen3.8-flash"
+  # (通过 .env 中 DASHSCOPE_API_KEY 注入)
+  api_key: ""
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+embeddings:
+  # 百炼文本向量模型（如未开通 v4 可改回 text-embedding-v3）
+  model: "text-embedding-v4"
+  dimensions: 1024
+  # (通过 .env 中 DASHSCOPE_API_KEY 注入)
+  api_key: ""
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+search:
+  # 可选填博查 AI 或 Tavily 的 Key（留空会自动降级为 DuckDuckGo / 本地兜底提示）
+  provider: "bocha"   # 可选: "bocha" 或 "tavily"
+  bocha_api_key: ""
+  tavily_api_key: ""
+
+mysql:
+  host: "127.0.0.1"
+  port: 3307
+  user: "root"
+  # (通过 .env 中 MYSQL_PASSWORD 注入)
+  password: ""
+  database: "gamepilot_db"
+
+elasticsearch:
+  url: "http://127.0.0.1:9201"
+  guide_index: "game_guides"
+
+services:
+  # --- 工具层 (MCP Server)：为大模型提供调用外部与内部数据的标准化接口 ---
+  external_mcp_url: "http://127.0.0.1:8002/mcp"  # 外部工具节点：负责联网搜索、第三方公开 API 调用等
+  business_mcp_url: "http://127.0.0.1:8005/mcp"  # 内部业务节点：负责连接 MySQL 查数据、检索 ES 攻略库
+
+  # --- 业务层 (Agents)：负责处理不同垂直领域用户请求的智能体 ---
+  market_agent_url: "http://127.0.0.1:5005"      # 行情智能体：负责游戏比价、史低监控与市场资讯分析
+  guide_agent_url: "http://127.0.0.1:5006"       # 攻略智能体：负责解答游戏玩法、Boss 打法与通关技巧
+  commerce_agent_url: "http://127.0.0.1:5007"    # 电商智能体：负责游戏购买推荐、周边商品及订单/充值业务
+
+jwt:
+  # (通过 .env 中 JWT_SECRET 注入)
+  secret: ""
+  algorithm: "HS256"
+  expiration_days: 7

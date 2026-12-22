@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Midnight violet surfaces === */
+  --color-canvas: #0f0f23;
+  --color-panel: #17162d;
+  --color-card: #1e1c35;
+  --color-elevated: #2c294b;
+  --color-inset: #131228;
+
+  /* === Borders & Hairlines === */
+  --color-subtle: rgb(var(--gp-edge-rgb) / 12%);
+  --color-edge: rgb(var(--gp-edge-rgb) / 20%);
+  --color-strong: rgb(var(--gp-edge-rgb) / 36%);
+
+  /* === Text hierarchy === */
+  --color-primary: #f5f3ff;
+  --color-secondary: #cbc7e2;
+  --color-muted: #aaa6c6;
+
+  /* === Platform Primary Interactive === */
+  --color-accent: #7c3aed;
+  --color-accent-hover: #8847f4;
+  --color-accent-active: #6d28d9;
+  --color-on-accent: #ffffff;
+  --color-link: #c4a5ff;
+  --color-highlight: #f43f5e;
+  --color-selected: #34245c;
+
+  /* === Rose commerce accents === */
+  --color-discount-bg: #502036;
+  --color-discount-fg: #ff92ad;
+  --color-buy-bg: var(--color-highlight);
+  --color-buy-hover: #ff617d;
+  --color-buy-active: #ed3859;
+  --color-on-buy: #100818;
+  --color-gold: #ffca70;
+  --color-danger: #ff8585;
+  --color-ok: #5edebd;
+
+  /* === Agent Semantic Indicators === */
+  --color-agent-market: #b69aff;
+  --color-agent-guide: #5edebd;
+  --color-agent-commerce: var(--color-discount-fg);
+  --color-agent-vision: #ffad78;
+
+  /* === Typography === */
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* === Tight Commercial Gaming Platform Radii === */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+/* Palette overrides live on the document so dialogs also inherit them. */
+:root {
+  --gp-edge-rgb: 184 173 231;
+  --gp-tab-end: var(--color-highlight);
+}
+
+[data-theme="blue"] {
+  --color-canvas: #0d1219;
+  --color-panel: #151b23;
+  --color-card: #1c2430;
+  --color-elevated: #242f3e;
+  --color-inset: #11161f;
+  --color-selected: #223548;
+  --color-primary: #eef2f6;
+  --color-secondary: #b6c2d1;
+  --color-muted: #96a6ba;
+  --color-accent: #1a9fff;
+  --color-accent-hover: #3bb0ff;
+  --color-accent-active: #0f87db;
+  --color-on-accent: #06131f;
+  --color-link: #4cb3ff;
+  --color-highlight: #beee11;
+  --color-discount-bg: #43601d;
+  --color-discount-fg: #beee11;
+  --color-buy-bg: #486a16;
+  --color-buy-hover: #507518;
+  --color-buy-active: #3c5812;
+  --color-on-buy: #f4f9e8;
+  --color-agent-market: #4cb3ff;
+  --color-agent-commerce: #ebb244;
+  --gp-edge-rgb: 148 163 184;
+  --gp-tab-end: var(--color-accent);
+}
+
+[data-theme="venom"] {
+  --color-canvas: #0b0b0b;
+  --color-panel: #111111;
+  --color-card: #161616;
+  --color-elevated: #252525;
+  --color-inset: #0e0e0e;
+  --color-selected: #15321d;
+  --color-primary: #ffffff;
+  --color-secondary: #d0d4d1;
+  --color-muted: #a3aba5;
+  --color-accent: #44d62c;
+  --color-accent-hover: #67ec50;
+  --color-accent-active: #38bd22;
+  --color-on-accent: #0b0b0b;
+  --color-link: #65e84f;
+  --color-highlight: #ffffff;
+  --color-discount-bg: #193a19;
+  --color-discount-fg: #78f062;
+  --color-buy-bg: #44d62c;
+  --color-buy-hover: #67ec50;
+  --color-buy-active: #38bd22;
+  --color-on-buy: #0b0b0b;
+  --color-agent-market: #75ed61;
+  --color-agent-commerce: #ffca70;
+  --gp-edge-rgb: 195 205 197;
+  --gp-tab-end: var(--color-accent);
+}
+
+[data-theme="cyber"] {
+  --color-canvas: #0a0e1a;
+  --color-panel: #0f1525;
+  --color-card: #121829;
+  --color-elevated: #1d2940;
+  --color-inset: #0b1120;
+  --color-selected: #103447;
+  --color-primary: #f0faff;
+  --color-secondary: #c1d5e8;
+  --color-muted: #98afc8;
+  --color-accent: #00e5ff;
+  --color-accent-hover: #54eeff;
+  --color-accent-active: #00c8e5;
+  --color-on-accent: #0a0e1a;
+  --color-link: #43e8ff;
+  --color-highlight: #ff2e88;
+  --color-discount-bg: #491835;
+  --color-discount-fg: #ff8dbf;
+  --color-buy-hover: #ff60a5;
+  --color-buy-active: #ff2e88;
+  --color-on-buy: #0a0e1a;
+  --color-agent-market: #43e8ff;
+  --gp-edge-rgb: 140 189 228;
+}
+
+[data-theme="nocturne"] {
+  /* === Surfaces: 夜幕紫底色 #100D22 + 卡片 #1A1633 / 悬停 #241F45 === */
+  --color-canvas: #100d22;
+  --color-panel: #15112b;
+  --color-card: #1a1633;
+  --color-elevated: #241f45;
+  --color-inset: #131028;
+
+  /* === Borders: #2E2852 分割线与卡片描边 === */
+  --color-subtle: #231e42;
+  --color-edge: #2e2852;
+  --color-strong: #453c78;
+  --gp-edge-rgb: 156 150 184;
+
+  /* === Text: 正文 #ECEAF6 / 次要 #9C96B8 === */
+  --color-primary: #eceaf6;
+  --color-secondary: #beb9d6;
+  --color-muted: #9c96b8;
+
+  /* === 电光紫（社区/领航互动主色）：实心按钮 #7C3AED（白字 5.7:1），选中/高亮 #8B5CF6 === */
+  --color-accent: #7c3aed;
+  --color-accent-hover: #8b5cf6;
+  --color-accent-active: #6d28d9;
+  --color-on-accent: #ffffff;
+  --color-selected: #271f4f;
+  --gp-tab-end: #8b5cf6;
+
+  /* === 信号青 #22D3EE：在线状态、实时协作链路、键盘焦点框 === */
+  --color-link: #22d3ee;
+  --color-ok: #22d3ee;
+
+  /* === 热粉（商城交易专属）：价格文字 #FF3D7F，实心购买按钮 #E11D63（白字 4.6:1） === */
+  --color-highlight: #ff3d7f;
+  --color-discount-bg: #2b0f23;
+  --color-discount-fg: #ff3d7f;
+  --color-buy-bg: #e11d63;
+  --color-buy-hover: #f02870;
+  --color-buy-active: #c41655;
+  --color-on-buy: #ffffff;
+
+  /* === 荣誉金 #FACC15（少量点缀 ~1%）与智能体语义色 === */
+  --color-gold: #facc15;
+  --color-agent-market: #8b5cf6;
+  --color-agent-guide: #22d3ee;
+  --color-agent-commerce: #ff3d7f;
+  --color-agent-vision: #facc15;
+}
+
+:root {
+  color-scheme: dark;
+  --gp-specular-top: rgba(255, 255, 255, 0.055);
+  --gp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gp-dur-in: 150ms;
+  --gp-dur-out: 120ms;
+  --gp-dur-press: 90ms;
+  --gp-dur-panel: 200ms;
+  --gp-dur-cover: 400ms;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #app {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: var(--color-canvas);
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Themed browser surfaces & typographic polish */
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  input, textarea {
+    caret-color: var(--color-link);
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--gp-edge-rgb) / 22%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--gp-edge-rgb) / 38%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+button, a, summary, [role="button"] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Instant keyboard focus visibility (WCAG 2.2 AA/AAA) */
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link */
+.gp-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 60;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+.gp-skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Top specular highlight on resting dark cards (replaces resting blurred shadow) */
+.gp-card-surface {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-edge);
+  box-shadow: inset 0 1px 0 var(--gp-specular-top);
+}
+
+/* Fine-pointer-only card lift + cover zoom */
+@media (hover: hover) and (pointer: fine) {
+  .gp-interactive-card {
+    transition:
+      transform var(--gp-dur-in) var(--gp-ease),
+      background-color var(--gp-dur-in) var(--gp-ease),
+      border-color var(--gp-dur-in) var(--gp-ease),
+      box-shadow var(--gp-dur-in) var(--gp-ease);
+  }
+  .gp-interactive-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-link);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+  }
+  [data-theme="nocturne"] .gp-card-surface.gp-interactive-card:hover {
+    background-color: var(--color-elevated);
+    border-color: #8b5cf6;
+    box-shadow: 0 10px 24px rgba(8, 5, 20, 0.42), 0 0 0 1px rgba(139, 92, 246, 0.16);
+  }
+  [data-theme="nocturne"] .gp-interactive-card:not(.gp-card-surface):hover {
+    border-color: #8b5cf6;
+  }
+  .gp-interactive-card:hover .gp-cover-zoom {
+    transform: scale(1.03);
+  }
+}
+
+/* 夜幕紫主题唯一动态视觉锚点：顶栏底部外设 RGB 流动灯带（遵循减少动态效果设置） */
+@keyframes gp-nocturne-rgb {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+[data-theme="nocturne"] #app > div > header {
+  position: relative;
+}
+
+[data-theme="nocturne"] #app > div > header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #8b5cf6 0%,
+    #22d3ee 34%,
+    #ff3d7f 67%,
+    #8b5cf6 100%
+  );
+  background-size: 200% 100%;
+  animation: gp-nocturne-rgb 8s linear infinite;
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="nocturne"] #app > div > header::after {
+    animation: none !important;
+  }
+}
+
+.gp-cover-zoom {
+  transition: transform var(--gp-dur-cover) var(--gp-ease);
+}
+
+.gp-pressable {
+  transition:
+    background-color var(--gp-dur-in) var(--gp-ease),
+    border-color var(--gp-dur-in) var(--gp-ease),
+    color var(--gp-dur-in) var(--gp-ease),
+    transform var(--gp-dur-press) var(--gp-ease);
+}
+.gp-pressable:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Subtle loading skeleton shimmer */
+@keyframes gp-shimmer {
+  0% { opacity: 0.45; }
+  50% { opacity: 0.82; }
+  100% { opacity: 0.45; }
+}
+.gp-skeleton {
+  background-color: var(--color-elevated);
+  animation: gp-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Slim dark scrollbars */
+.gp-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
